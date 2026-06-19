@@ -456,7 +456,7 @@ public final class PushNow: NSObject {
 
     private func armAPNsTimeout() {
         cancelAPNsTimeout()
-        let timer = DispatchSource.makeTimerSource(queue: stateQueue)
+        let timer = DispatchSource.makeTimerSource(queue: .global(qos: .userInitiated))
         timer.schedule(deadline: .now() + apnsCallbackTimeout)
         timer.setEventHandler { [weak self] in
             self?.completeRegister(token: "", error: PushNowError(
